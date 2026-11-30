@@ -14,7 +14,7 @@ from .matn import raqamlarni_sozga, sozlarni_raqamga
 from .sonlar import ENG_KATTA_SON, sondan_sozga, sozdan_songa
 from .tartib import tartib_sondan_sozga, tartib_sozdan_songa
 
-__version__ = "2.0.0.dev0"
+__version__ = "2.0.0"
 
 __all__ = [
     "ENG_KATTA_SON",

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "uzsonsoz"
-version = "2.0.0.dev0"
-description = "O‘zbek tilida sonlarni so‘zga, so‘zlarni esa songa aylantiruvchi kutubxona."
+dynamic = ["version"]
+description = "Özbek tilida sonlarni sözga, sözlarni esa songa aylantiruvçi kutubxona: butun, tartib, kasr sonlar va matn içidagi sonlar."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -28,6 +28,10 @@ classifiers = [
 Homepage = "https://github.com/ddasturbek/uzsonsoz"
 Source = "https://github.com/ddasturbek/uzsonsoz"
 Issues = "https://github.com/ddasturbek/uzsonsoz/issues"
+Changelog = "https://github.com/ddasturbek/uzsonsoz/blob/main/CHANGELOG.md"
+
+[tool.setuptools.dynamic]
+version = { attr = "uzsonsoz.__version__" }
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -36,7 +40,7 @@ where = ["src"]
 uzsonsoz = ["py.typed"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "src"]
-addopts = "--doctest-modules --import-mode=importlib"
+testpaths = ["tests", "src", "README.md"]
+addopts = "--doctest-modules --doctest-glob=README.md --import-mode=importlib"
 pythonpath = ["src"]
 filterwarnings = ["error"]
