@@ -84,9 +84,28 @@ def test_manfiy(qiymat):
         tartib_sondan_sozga(qiymat)
 
 
-@pytest.mark.parametrize("qiymat", [True, 1.0, "1"])
+@pytest.mark.parametrize("qiymat", [True, 1.0, None])
 def test_notogri_tur(qiymat):
     with pytest.raises(TypeError):
         tartib_sondan_sozga(qiymat)
     with pytest.raises(TypeError):
         tartib_sozdan_songa(1)
+
+
+@pytest.mark.parametrize(("son", "soz"), [("1-", "birinçi"), ("20-", "yigirmançi"), (" 25- ", "yigirma beşinçi"), ("2026-", "ikki ming yigirma oltinçi")])
+def test_chiziqchali_kirish(son, soz):
+    assert tartib_sondan_sozga(son) == soz
+
+
+@pytest.mark.parametrize("son", ["25", "-25", "25--", "yigirma-", "2.5-", ""])
+def test_chiziqchali_kirish_notogri(son):
+    with pytest.raises(ValueError):
+        tartib_sondan_sozga(son)
+
+
+def test_chiziqcha_bilan_chiqish():
+    assert tartib_sozdan_songa("Yigirma beshinchi", chiziqcha=True) == "25-"
+    assert tartib_sozdan_songa("to‘qqizinchi", chiziqcha=True) == "9-"
+    assert tartib_sozdan_songa("to‘qqizinchi") == 9
+    for son in range(0, 300):
+        assert tartib_sondan_sozga(tartib_sozdan_songa(tartib_sondan_sozga(son), chiziqcha=True)) == tartib_sondan_sozga(son)
