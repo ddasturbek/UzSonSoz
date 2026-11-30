@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uzsonsoz"
+version = "2.0.0.dev0"
+description = "O‘zbek tilida sonlarni so‘zga, so‘zlarni esa songa aylantiruvchi kutubxona."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Dasturbek", email = "sobirovogabek0409@gmail.com" }]
+requires-python = ">=3.9"
+keywords = ["uzbek", "o'zbek", "numbers", "num2words", "words2num", "sonlar", "nlp"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Natural Language :: Uzbek",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Text Processing :: Linguistic",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/ddasturbek/uzsonsoz"
+Source = "https://github.com/ddasturbek/uzsonsoz"
+Issues = "https://github.com/ddasturbek/uzsonsoz/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+uzsonsoz = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "src"]
+addopts = "--doctest-modules --import-mode=importlib"
+pythonpath = ["src"]
+filterwarnings = ["error"]
