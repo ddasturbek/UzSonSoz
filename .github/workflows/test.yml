@@ -27,3 +27,25 @@ jobs:
       - run: python -m pip install --upgrade pip pytest
       - run: python -m pip install .
       - run: python -m pytest -q
+
+  metadata:
+    # PyPI noto'g'ri classifier yoki metama'lumotli paketni rad etadi - buni oldindan ushlaymiz
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install --upgrade build twine trove-classifiers
+      - name: Classifier'larni tekshirish
+        run: |
+          python - <<'PY'
+          import sys, tomllib
+          from trove_classifiers import classifiers
+          notogri = [c for c in tomllib.load(open("pyproject.toml", "rb"))["project"]["classifiers"] if c not in classifiers]
+          if notogri:
+              sys.exit(f"PyPI tanimaydigan classifier: {notogri}")
+          print("Classifier'lar to'g'ri")
+          PY
+      - run: python -m build
+      - run: python -m twine check --strict dist/*

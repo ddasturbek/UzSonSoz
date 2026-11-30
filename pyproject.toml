@@ -15,7 +15,6 @@ keywords = ["uzbek", "o'zbek", "numbers", "num2words", "words2num", "sonlar", "n
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
-    "Natural Language :: Uzbek",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
